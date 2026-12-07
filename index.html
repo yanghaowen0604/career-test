@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f0e8">
+<title>遇见自己的职业天赋｜女性职业探索测评</title>
+<style>
+:root{
+ --paper:#fbf8f2;--cream:#f3eee5;--sage:#a8b5a0;--sage-dark:#65745f;
+ --ink:#45483f;--muted:#85877d;--rose:#d9b7a9;--line:#e8e1d6;
+ --white:#fffefa;--gold:#b69a70;--shadow:0 18px 50px rgba(85,78,63,.08)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.shell{width:min(880px,calc(100% - 32px));margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:20px 0;color:var(--muted);font-size:13px}
+.brand{letter-spacing:.16em;color:var(--sage-dark);font-weight:700}
+.pill{border:1px solid var(--line);border-radius:99px;padding:4px 12px;background:#ffffff80}
+.hero{padding:48px 0 38px;text-align:center}
+.eyebrow{font-size:12px;letter-spacing:.22em;color:var(--sage-dark);text-transform:uppercase}
+h1{font-family:"Songti SC","Noto Serif SC",serif;font-size:clamp(34px,7vw,54px);font-weight:500;line-height:1.25;letter-spacing:.06em;margin:18px 0 12px;color:#596451}
+.subtitle{color:var(--muted);font-size:15px;margin:0 auto;max-width:540px}
+.hero-art{margin:28px auto 0;max-width:620px;border-radius:22px;min-height:140px;background:linear-gradient(115deg,#e8e8dc,#f1e6db 55%,#e5e9df);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #ffffff90;border-radius:50%;width:220px;height:220px}
+.hero-art:before{left:-50px;top:-110px}.hero-art:after{right:-40px;bottom:-150px}
+.art-text{font-family:"Songti SC",serif;color:#7b8974;font-size:20px;letter-spacing:.15em;z-index:1}
+.card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:var(--shadow);margin:22px 0}
+h2{font-family:"Songti SC","Noto Serif SC",serif;font-size:25px;font-weight:500;margin:0 0 10px;color:#5c6956}
+h3{font-size:16px;margin:0 0 8px}
+.muted{color:var(--muted);font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.chip{background:#f2f2e9;color:#6c7966;border-radius:99px;padding:5px 12px;font-size:12px}
+.btn{border:0;border-radius:99px;padding:13px 24px;background:var(--sage-dark);color:white;box-shadow:0 7px 18px #65745f30;transition:.2s}
+.btn:hover{transform:translateY(-1px);background:#53624d}
+.btn.secondary{background:transparent;color:var(--sage-dark);border:1px solid #b9c3b1;box-shadow:none}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.center{text-align:center}
+.note{font-size:12px;color:var(--muted);margin-top:16px}
+.hidden{display:none!important}
+.progress-wrap{height:6px;background:#eee9df;border-radius:9px;overflow:hidden;margin:16px 0 22px}
+.progress{height:100%;width:0;background:linear-gradient(90deg,#a8b5a0,#c9b49d);transition:width .25s}
+.q-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.question{font-family:"Songti SC","Noto Serif SC",serif;font-size:22px;line-height:1.5;margin:22px 0}
+.options{display:grid;gap:11px}
+.option{width:100%;text-align:left;border:1px solid var(--line);background:#fffefa;border-radius:14px;padding:15px 16px;color:var(--ink);display:flex;gap:12px;align-items:flex-start;transition:.18s}
+.option:hover{border-color:#b8c5ae;background:#fafbf6}
+.option.selected{border-color:var(--sage-dark);background:#f0f3eb;box-shadow:0 0 0 2px #a8b5a033}
+.letter{width:25px;height:25px;flex:0 0 25px;border-radius:50%;background:#f0eee6;color:#7d8976;display:grid;place-items:center;font-size:12px}
+.option.selected .letter{background:var(--sage-dark);color:white}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.field label{display:block;font-size:13px;color:#697363;margin-bottom:7px}
+.field select{width:100%;border:1px solid var(--line);background:#fffefa;border-radius:12px;padding:12px;color:var(--ink)}
+.report-head{text-align:center;padding:20px 0 10px}
+.report-head h2{font-size:32px}
+.report-section{border-top:1px solid var(--line);padding:22px 0}
+.score-row{display:grid;grid-template-columns:95px 1fr 42px;gap:10px;align-items:center;margin:12px 0;font-size:13px}
+.bar{height:9px;background:#eeeae1;border-radius:99px;overflow:hidden}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,#a8b5a0,#cbb59e);border-radius:99px}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.result-tile{background:#f7f5ee;border-radius:15px;padding:16px}
+.result-tile strong{display:block;color:#687761;margin-bottom:5px}
+.job-list{display:grid;gap:10px}
+.job{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fffefa}
+.job strong{color:#64725e}
+.tag{display:inline-block;background:#f1eee5;color:#81765f;padding:3px 9px;border-radius:99px;font-size:11px;margin:5px 5px 0 0}
+.steps{counter-reset:step;display:grid;gap:12px}
+.step{padding:13px 15px 13px 48px;background:#f7f5ee;border-radius:13px;position:relative}
+.step:before{counter-increment:step;content:counter(step);position:absolute;left:14px;top:13px;width:23px;height:23px;background:#dfe5d9;color:#65745f;border-radius:50%;display:grid;place-items:center;font-size:12px}
+.footer{text-align:center;padding:28px 0 48px;color:var(--muted);font-size:12px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+@media(max-width:600px){.field-grid,.result-grid{grid-template-columns:1fr}.score-row{grid-template-columns:82px 1fr 34px}.hero{padding-top:28px}.question{font-size:20px}.nav .btn{padding:11px 17px}}
+@media print{
+ body{background:white}.topbar,.hero,.actions,.footer,.no-print{display:none!important}
+ .shell{width:100%}.card{box-shadow:none;border:0;padding:0;margin:0}
+ #report{display:block!important}.report-section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+ <div class="topbar"><div class="brand">SLOW · GROW · BLOOM</div><div class="pill">女性职业探索计划</div></div>
+ <header class="hero" id="hero">
+  <div class="eyebrow">A JOURNEY TO YOURSELF</div>
+  <h1>遇见自己的职业天赋</h1>
+  <p class="subtitle">不急着成为别人期待的样子。先听听自己真正喜欢什么、擅长什么，以及想过怎样的工作生活。</p>
+  <div class="hero-art"><div class="art-text">认识自己 · 看见可能 · 慢慢生长</div></div>
+ </header>
+
+ <main>
+  <section class="card" id="intro">
+   <h2>这是一场怎样的探索？</h2>
+   <p>通过24道生活与工作情境题，了解你在分析研究、创意表达、人际沟通、支持助人、组织推进和实践行动等方面的偏好，再结合你对工作环境与生活方式的期待，生成一份个人探索报告。</p>
+   <div class="chips"><span class="chip">约 6–8 分钟</span><span class="chip">24 道情境题</span><span class="chip">6 个倾向维度</span><span class="chip">个人化建议</span></div>
+   <h3>开始前，想邀请你记住三件事：</h3>
+   <ul class="muted">
+    <li>没有标准答案，选择更接近真实自己的选项。</li>
+    <li>请依据长期的习惯和偏好作答，而不是某一天的心情。</li>
+    <li>测评结果是自我探索参考，不是心理诊断、人才测评或职业资格结论。</li>
+   </ul>
+   <div class="center" style="margin-top:24px"><button class="btn" id="startBtn">开始探索 →</button></div>
+  </section>
+
+  <section class="card hidden" id="quiz">
+   <div class="q-meta"><span id="qCounter">第 1 / 24 题</span><span id="qPercent">4%</span></div>
+   <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+   <div class="question" id="questionText"></div>
+   <div class="options" id="options"></div>
+   <div class="nav"><button class="btn secondary" id="prevBtn">← 上一题</button><button class="btn" id="nextBtn" disabled>下一题 →</button></div>
+   <p class="note">选择最符合你真实倾向的一项即可。你的答案只在当前浏览器页面中计算，不会自动上传。</p>
+  </section>
+
+  <section class="card hidden" id="preferences">
+   <h2>再了解一点你的工作期待</h2>
+   <p class="muted">职业选择不只有“擅长什么”，也包括“想怎样生活”。请按目前真实想法选择。</p>
+   <div class="field-grid">
+    <div class="field"><label for="priority">现阶段最看重什么？</label><select id="priority"><option>稳定与安全感</option><option>成长与学习空间</option><option>收入与发展上限</option><option>自由度与自主性</option><option>意义感与助人价值</option></select></div>
+    <div class="field"><label for="pace">更舒服的工作节奏</label><select id="pace"><option>规律稳定，少加班</option><option>有忙有闲，节奏适中</option><option>挑战密集，成长快速</option><option>自主安排，弹性较大</option></select></div>
+    <div class="field"><label for="people">你偏好的互动方式</label><select id="people"><option>以独立完成任务为主</option><option>小团队协作为主</option><option>经常与客户/用户沟通</option><option>教学、陪伴或支持他人</option></select></div>
+    <div class="field"><label for="setting">你更喜欢的工作环境</label><select id="setting"><option>流程清晰、分工明确</option><option>开放灵活、鼓励创意</option><option>专业深入、重视能力</option><option>温暖友好、关系协作</option></select></div>
+    <div class="field"><label for="experience">目前的职业阶段</label><select id="experience"><option>在校生/应届毕业生</option><option>工作 1–3 年</option><option>工作 3–5 年</option><option>工作 5 年以上</option><option>考虑转行/重新规划</option></select></div>
+    <div class="field"><label for="constraint">目前最需要考虑的现实因素</label><select id="constraint"><option>收入与经济压力</option><option>城市与家庭距离</option><option>时间与身心状态</option><option>学历/经验/技能门槛</option><option>暂时没有明显限制</option></select></div>
+   </div>
+   <div class="nav"><button class="btn secondary" id="backToQuiz">← 返回修改</button><button class="btn" id="makeReport">生成我的探索报告 →</button></div>
+  </section>
+
+  <section class="card hidden" id="report">
+   <div class="report-head"><div class="eyebrow">YOUR PERSONAL EXPLORATION REPORT</div><h2>你的职业探索报告</h2><p class="muted" id="reportDate"></p></div>
+   <div class="report-section"><h3>01 · 你的倾向画像</h3><h2 id="typeTitle"></h2><p id="typeIntro"></p><div id="scoreBars"></div></div>
+   <div class="report-section"><h3>02 · 你可能具备的优势</h3><div class="result-grid" id="strengths"></div></div>
+   <div class="report-section"><h3>03 · 值得留意的盲区</h3><div id="blindspots"></div></div>
+   <div class="report-section"><h3>04 · 可以探索的职业方向</h3><p class="muted">以下是与你的倾向可能相邻的方向，实际适配还需要结合能力、经历、行业机会和岗位要求验证。</p><div class="job-list" id="jobs"></div></div>
+   <div class="report-section"><h3>05 · 结合你的期待，怎样筛选工作？</h3><div id="fitNotes"></div></div>
+   <div class="report-section"><h3>06 · 接下来 30 天，可以这样行动</h3><div class="steps" id="actionPlan"></div></div>
+   <div class="report-section"><h3>写给正在探索的你</h3><p>职业不是一次测评就能决定的标准答案。你可以先从一个小实验开始：访谈一位从事相关工作的人、体验一次课程、做一个小项目，或尝试一段短期实践。真实体验会比反复猜测更能帮助你认识自己。</p></div>
+   <p class="note">重要说明：本工具为自我探索与职业启发用途，非经过标准化验证的心理测验、职业能力测评或就业保证。报告依据本次自陈答案生成，不应作为招聘、升学、诊断或重大人生决策的唯一依据。</p>
+   <div class="actions no-print"><button class="btn" onclick="window.print()">打印 / 保存 PDF</button><button class="btn secondary" id="restart">重新测评</button></div>
+  </section>
+ </main>
+ <footer class="footer">SLOW · GROW · BLOOM<br>愿你找到适合自己的节奏，也允许自己持续变化。</footer>
+</div>
+<script>
+const dimensions = {
+ analytical:{name:"分析研究",short:"分析",desc:"喜欢理解规律、拆解问题、处理信息，在深入思考和解决复杂问题中获得满足。",strength:"逻辑梳理、信息分析、独立研究与持续学习",blind:"可能过度分析、迟迟不开始，或低估沟通协作的重要性。",jobs:["数据分析/商业分析助理","研究助理/行业研究支持","产品分析/用户研究助理","质量管理/流程分析"]},
+ creative:{name:"创意表达",short:"创意",desc:"倾向于提出新想法、组织内容、表达观点，喜欢让信息更有趣、更容易被理解。",strength:"创意构思、内容表达、审美感知与灵活应变",blind:"可能容易被新鲜感吸引，项目收尾、重复执行和长期聚焦需要刻意练习。",jobs:["内容策划/新媒体编辑","品牌与活动策划","课程内容设计/教育内容研发","用户体验与创意运营"]},
+ social:{name:"沟通连接",short:"沟通",desc:"善于感知他人需求、建立联系、协调不同角色，互动和交流常能激发你的能量。",strength:"沟通表达、需求理解、关系建立与资源协调",blind:"可能为了照顾他人而承担过多，也要留意边界、目标和结果。",jobs:["客户成功/用户运营","社群运营/会员运营","商务支持/合作伙伴运营","招聘/人才发展支持"]},
+ helping:{name:"支持助人",short:"助人",desc:"在陪伴、讲解、支持他人成长或解决实际困难时，容易感受到工作的价值。",strength:"倾听理解、耐心讲解、支持陪伴与服务意识",blind:"可能吸收过多他人的情绪，或因追求帮助别人而忽视自身需求。",jobs:["课程顾问（非强销售型）/学习服务","培训助理/学习发展专员","教育项目运营/班主任","公益项目执行/员工关怀支持"]},
+ organizing:{name:"组织推进",short:"组织",desc:"喜欢把事情安排清楚、建立流程、跟进节点，让想法变成可执行的结果。",strength:"计划统筹、责任落实、流程意识与执行推进",blind:"可能对变化和不确定性较敏感，或把过多精力放在细节和控制上。",jobs:["项目助理/项目运营","活动执行/会务统筹","行政运营/综合支持","供应链协调/运营支持"]},
+ practical:{name:"实践行动",short:"实践",desc:"偏好动手尝试、解决具体问题，在真实场景中边做边学，重视可见的成果。",strength:"动手实践、现场解决、工具应用与结果导向",blind:"可能不喜欢抽象讨论或长期规划，需要给复盘和系统总结留出时间。",jobs:["实验室/技术支持","智能制造/设备应用支持","实施交付/现场项目支持","职业教育实训/科技教育"] }
+};
+const questions = [
+ {q:"接到一个陌生任务时，你通常会先……",a:[["查资料、弄清原理和关键数据","analytical"],["想想有没有更有趣的新做法","creative"],["找相关的人聊聊需求和期待","social"],["列步骤、排时间，再逐项推进","organizing"]]},
+ {q:"朋友遇到一个难题来找你，你更自然的反应是……",a:[["帮她分析原因，找出问题结构","analytical"],["陪她梳理感受，给她支持","helping"],["联系资源，看看谁能提供帮助","social"],["一起制定一个能执行的计划","organizing"]]},
+ {q:"下面哪种任务更容易让你投入？",a:[["研究一个问题并找到证据","analytical"],["写一篇内容或设计一个主题","creative"],["组织大家交流、建立连接","social"],["亲手完成一个看得见的成果","practical"]]},
+ {q:"团队合作时，你更常自然承担哪种角色？",a:[["分析信息、提出判断依据","analytical"],["提出点子、让表达更有感染力","creative"],["协调沟通、照顾成员感受","social"],["安排分工、跟进进度","organizing"]]},
+ {q:"学习一项新技能时，你更喜欢……",a:[["先理解原理和知识体系","analytical"],["通过创作或表达来练习","creative"],["找老师/伙伴交流着学","social"],["直接上手做，在实践中掌握","practical"]]},
+ {q:"完成一件事情后，哪种反馈最让你开心？",a:[["你的分析很清晰，解决了关键问题","analytical"],["你的想法很有新意，让人眼前一亮","creative"],["因为你的帮助，别人变得更好了","helping"],["事情被你安排得井井有条","organizing"]]},
+ {q:"如果有一个自由安排的周末小项目，你更愿意……",a:[["做一次主题研究或知识整理","analytical"],["制作视频、文章或视觉作品","creative"],["发起聚会、分享会或社群活动","social"],["动手改造、制作或体验新工具","practical"]]},
+ {q:"面对意见不一致的情况，你通常会……",a:[["回到事实和逻辑，比较不同观点","analytical"],["寻找新的表达方式或折中创意","creative"],["先理解每个人在意的是什么","helping"],["明确目标、规则和下一步行动","organizing"]]},
+ {q:"哪种工作成果最能带给你成就感？",a:[["一份有洞察、有依据的分析成果","analytical"],["一个被很多人喜欢的创意作品","creative"],["看到一个人因我的支持而进步","helping"],["一个复杂项目顺利落地","organizing"]]},
+ {q:"在信息很多、任务很杂的时候，你倾向于……",a:[["分类归纳，找出核心规律","analytical"],["先抓住最有意思、最有价值的点","creative"],["和相关的人确认需求与优先级","social"],["列清单、定顺序、逐项完成","organizing"]]},
+ {q:"你更愿意参加哪一种活动？",a:[["主题讲座、知识论坛","analytical"],["创意工作坊、内容共创","creative"],["交流沙龙、社群聚会","social"],["户外实践、手作体验","practical"]]},
+ {q:"当别人第一次接触一个复杂概念时，你更愿意……",a:[["把概念拆成清楚的逻辑结构","analytical"],["用故事、比喻或图像解释","creative"],["耐心倾听对方卡在哪里","helping"],["带着对方一步一步实际操作","practical"]]},
+ {q:"你理想中的工作日更接近哪一种？",a:[["有一段安静时间深入处理问题","analytical"],["有机会构思、写作和创造","creative"],["与不同的人沟通、协作","social"],["有清晰任务并看到持续进展","organizing"]]},
+ {q:"如果团队要推出一个新服务，你最想参与……",a:[["调研用户问题和数据","analytical"],["设计服务概念和传播内容","creative"],["访谈用户、维护关系","social"],["制定流程并推动上线","organizing"]]},
+ {q:"你在帮助别人学习时，最享受……",a:[["把知识讲透、建立完整理解","analytical"],["设计有趣的课程和练习","creative"],["观察对方变化并给予鼓励","helping"],["安排学习步骤并跟进完成","organizing"]]},
+ {q:"遇到一个需要马上解决的实际问题，你会……",a:[["先判断问题原因和影响范围","analytical"],["尝试不同办法，快速试错","creative"],["请教有经验的人并协调支持","social"],["直接动手处理，边做边调整","practical"]]},
+ {q:"哪种工作环境更容易让你发挥？",a:[["专业、重视证据和独立判断","analytical"],["开放、鼓励表达和新想法","creative"],["友善、重视沟通与互相支持","helping"],["目标明确、流程清楚、执行顺畅","organizing"]]},
+ {q:"面对重复性工作，你更可能……",a:[["思考能否优化方法、减少错误","analytical"],["寻找更有趣、更有效的呈现方式","creative"],["与同伴协作，让过程更有互动","social"],["建立固定流程，稳定完成","organizing"]]},
+ {q:"你更愿意因为什么被别人记住？",a:[["思路清楚、判断可靠","analytical"],["有想法、有表达力","creative"],["真诚、善于理解和支持别人","helping"],["靠谱、能把事情落地","practical"]]},
+ {q:"如果要组织一次小型活动，你最想负责……",a:[["活动主题调研和内容框架","analytical"],["主题创意、视觉和宣传","creative"],["邀请参与者、营造交流氛围","social"],["流程安排、现场执行和复盘","organizing"]]},
+ {q:"当你发现一个流程不顺畅时，你会……",a:[["分析数据，找出瓶颈","analytical"],["提出不同的流程创意","creative"],["询问使用者的真实感受","social"],["画出步骤，重新安排执行顺序","organizing"]]},
+ {q:"哪种挑战最吸引你？",a:[["解决复杂、需要思考的问题","analytical"],["从零创造一个新作品或方案","creative"],["帮助一个团队建立信任与合作","helping"],["把一件困难的事真正做成","practical"]]},
+ {q:"当你有机会做一次分享，你更想……",a:[["分享研究发现和思考过程","analytical"],["讲一个故事或展示创意作品","creative"],["回应听众问题、和大家交流","social"],["演示一个方法，让大家学会操作","practical"]]},
+ {q:"做选择时，你最常依赖……",a:[["事实、逻辑和充分的信息","analytical"],["直觉、灵感和可能性","creative"],["他人的需求、关系和反馈","social"],["现实条件、可执行性和结果","practical"]]}
+];
+const order=["analytical","creative","social","helping","organizing","practical"];
+let answers=Array(questions.length).fill(null), index=0, finalScores={};
+const $=id=>document.getElementById(id);
+function show(id){["intro","quiz","preferences","report"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
+$("startBtn").onclick=()=>{index=0;renderQuestion();show("quiz")};
+function renderQuestion(){
+ const q=questions[index];$("qCounter").textContent=`第 ${index+1} / ${questions.length} 题`;
+ const pct=Math.round((index+1)/questions.length*100);$("qPercent").textContent=pct+"%";$("progress").style.width=pct+"%";
+ $("questionText").textContent=q.q;$("options").innerHTML="";
+ q.a.forEach((item,i)=>{const b=document.createElement("button");b.className="option"+(answers[index]===i?" selected":"");b.innerHTML=`<span class="letter">${["A","B","C","D"][i]}</span><span>${item[0]}</span>`;b.onclick=()=>{answers[index]=i;renderQuestion()};$("options").appendChild(b)});
+ $("prevBtn").disabled=index===0;$("nextBtn").disabled=answers[index]===null;$("nextBtn").textContent=index===questions.length-1?"完成测评 →":"下一题 →";
+}
+$("prevBtn").onclick=()=>{if(index>0){index--;renderQuestion()}};
+$("nextBtn").onclick=()=>{if(answers[index]===null)return;if(index<questions.length-1){index++;renderQuestion()}else show("preferences")};
+$("backToQuiz").onclick=()=>{index=questions.length-1;renderQuestion();show("quiz")};
+function scoreAnswers(){const s={};order.forEach(k=>s[k]=0);answers.forEach((a,i)=>{if(a!==null){const key=questions[i].a[a][1];s[key]+=1}});return s}
+function makeReport(){
+ const s=scoreAnswers();finalScores=s;const sorted=order.slice().sort((a,b)=>s[b]-s[a]);const top=sorted[0],second=sorted[1],third=sorted[2];
+ const total=questions.length;const topName=dimensions[top].name,secondName=dimensions[second].name;
+ $("reportDate").textContent="生成日期："+new Date().toLocaleDateString("zh-CN");
+ $("typeTitle").textContent=topName+" × "+secondName+" 倾向";
+ $("typeIntro").textContent=`从你的选择来看，你在「${topName}」方面表现出较明显的兴趣倾向，同时也重视「${secondName}」。${dimensions[top].desc} ${dimensions[second].desc}`;
+ $("scoreBars").innerHTML=sorted.map(k=>`<div class="score-row"><span>${dimensions[k].name}</span><div class="bar"><span style="width:${s[k]/total*100}%"></span></div><b>${s[k]}</b></div>`).join("");
+ $("strengths").innerHTML=[top,second,third].map(k=>`<div class="result-tile"><strong>${dimensions[k].name}</strong><span class="muted">${dimensions[k].strength}</span></div>`).join("");
+ $("blindspots").innerHTML=`<p><b>${dimensions[top].name}：</b>${dimensions[top].blind}</p><p><b>${dimensions[second].name}：</b>${dimensions[second].blind}</p><p class="muted">盲区不是缺点，而是提醒你在选择岗位和工作方式时，可以提前建立支持自己的方法。</p>`;
+ let jobs=[];[top,second,third].forEach(k=>dimensions[k].jobs.forEach(j=>{if(!jobs.includes(j))jobs.push(j)}));
+ $("jobs").innerHTML=jobs.slice(0,8).map((j,i)=>`<div class="job"><strong>${i+1}. ${j}</strong><div><span class="tag">${i<4?"优先探索":"延伸方向"}</span><span class="tag">${dimensions[[top,second,third][Math.floor(i/3)]].name}</span></div></div>`).join("");
+ const vals=[["现阶段重点", $("priority").value],["工作节奏", $("pace").value],["互动偏好", $("people").value],["环境偏好", $("setting").value],["职业阶段", $("experience").value],["现实考量", $("constraint").value]];
+ $("fitNotes").innerHTML=vals.map(v=>`<p><b>${v[0]}：</b>${v[1]}</p>`).join("")+`<p>筛选岗位时，可以优先寻找同时满足「${$("priority").value}」与「${$("pace").value}」的机会。对每个岗位，建议核对实际工作内容、考核方式、加班情况、团队管理风格和薪酬结构，不只看岗位名称。</p>`;
+ const actions=[
+  `写下你对「${topName}」最有共鸣的三个真实经历，尽量用具体事件而不是形容词。`,
+  `从报告中的职业方向挑选两个岗位，阅读真实招聘JD，标出高频任务、技能要求和工作节奏。`,
+  `找一位相关从业者进行一次15分钟访谈，询问日常工作、压力来源、成就感和入门路径。`,
+  `完成一个小型体验：做一份作品、参加一次工作坊、尝试一次志愿活动或短期项目，再记录自己的感受。`
+ ];
+ $("actionPlan").innerHTML=actions.map(a=>`<div class="step">${a}</div>`).join("");
+ show("report");
+}
+$("makeReport").onclick=makeReport;
+$("restart").onclick=()=>{answers=Array(questions.length).fill(null);index=0;show("intro")};
+</script>
+</body>
+</html>
